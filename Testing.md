@@ -43,7 +43,7 @@ de prueba.
 Las evidencias incluyen capturas de pantalla, GIFs o micro-videos
 y se encuentran referenciadas desde la Planilla de Test Cases.
 
-📁 [Carpeta de evidencias de Testing](LINK_CARPETA_DRIVE)
+📁 [Carpeta de evidencias de Testing](https://drive.google.com/drive/folders/1qzd5Ni8t0FCUoeyqxEdsNwOe2sZjR9K7?usp=sharing)
 
 ---
 

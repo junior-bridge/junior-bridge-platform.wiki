@@ -19,7 +19,7 @@ Documento que establece la estrategia de pruebas aplicada a JuniorBridge,
 incluyendo objetivos, alcance, módulos involucrados, tipos de pruebas,
 entorno, recursos, criterios de entrada y salida, riesgos y planificación.
 
-🔗 [Plan de Pruebas](LINK_GOOGLE_DOCS)
+🔗 [Plan de Pruebas](https://docs.google.com/document/d/1uzcBxlygmOSdT_CP_MurqJIpEyJkSJeu/edit?usp=drive_link&ouid=111312269671874165454&rtpof=true&sd=true)
 
 ---
 
@@ -31,7 +31,7 @@ diferentes módulos funcionales de JuniorBridge.
 Cada Test Case se encuentra relacionado con la Historia de Usuario y
 los criterios de aceptación correspondientes.
 
-🔗 [Planilla de Test Cases](LINK_GOOGLE_SHEETS)
+🔗 [Planilla de Test Cases](https://docs.google.com/spreadsheets/d/1FKDgo_iILpj0mVpEezTOSTwgb_mLzj1-/edit?usp=drive_link&ouid=111312269671874165454&rtpof=true&sd=true)
 
 ---
 
@@ -43,7 +43,7 @@ de prueba.
 Las evidencias incluyen capturas de pantalla, GIFs o micro-videos
 y se encuentran referenciadas desde la Planilla de Test Cases.
 
-📁 [Carpeta de evidencias de Testing](https://drive.google.com/drive/folders/1qzd5Ni8t0FCUoeyqxEdsNwOe2sZjR9K7?usp=sharing)
+📁 [Carpeta de evidencias de Testing](https://drive.google.com/drive/folders/1LV8q8SsJrT5bWJ0IbZDJJGTDoL1O1lR7?usp=drive_link)
 
 ---
 

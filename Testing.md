@@ -54,7 +54,7 @@ Registro de los defectos encontrados durante la ejecución de las pruebas.
 Cada Bug Report se encuentra relacionado con el Test Case que permitió
 detectar el defecto e incluye la evidencia correspondiente.
 
-🐛 [Bugs detectados — GitHub Issues]
+🐛 [Bugs detectados — GitHub Issues - Backlog] (https://github.com/orgs/junior-bridge/projects/2)
 
 ---
 

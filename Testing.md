@@ -31,7 +31,7 @@ diferentes módulos funcionales de JuniorBridge.
 Cada Test Case se encuentra relacionado con la Historia de Usuario y
 los criterios de aceptación correspondientes.
 
-🔗 [Planilla de Test Cases](https://docs.google.com/spreadsheets/d/1FKDgo_iILpj0mVpEezTOSTwgb_mLzj1-/edit?usp=drive_link&ouid=111312269671874165454&rtpof=true&sd=true)
+🔗 [Planilla de Test Cases](https://docs.google.com/spreadsheets/d/1Sa0SA3bQq_TJco0IbyDjbKdNG7LCylJL/edit?usp=sharing&ouid=111312269671874165454&rtpof=true&sd=true)
 
 ---
 

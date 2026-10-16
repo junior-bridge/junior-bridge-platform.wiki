@@ -36,12 +36,12 @@ Para el Sprint 4 se incorporaron las siguientes columnas:
 
 La automatización de JuniorBridge sigue la pirámide de testing: una base amplia de pruebas rápidas del backend, pruebas de contrato de la API y una cantidad menor de pruebas E2E destinadas a los flujos críticos.
 
-| Capa | Herramienta | Cantidad actual | Cobertura |
+| Capa | Herramienta | Último resultado | Cobertura |
 |---|---|---:|---|
-| Backend | Django TestCase, DRF APITestCase y coverage.py | 191 tests | Modelos, serializers, vistas, permisos y validaciones |
-| API | Postman y Newman | 30 requests / 105 assertions | Autenticación, proyectos y notificaciones |
-| UI/E2E | Playwright con Page Object Model | 17 tests | Formularios y flujos críticos con navegador |
-| Accesibilidad | Lighthouse | 10 pantallas auditadas | Reportes de los roles Tester, Emprendedor y Administrador. Pendientes axe-core, checklist manual y lector de pantalla. |
+| Backend | Django TestCase, DRF APITestCase y coverage.py | 191/191 tests aprobados | 80 % de cobertura sobre modelos, serializers, vistas, permisos y validaciones |
+| API | Postman y Newman | 30/30 requests y 105/105 assertions aprobadas | Autenticación, proyectos y notificaciones |
+| UI/E2E | Playwright con Page Object Model | 17/17 tests aprobados | Formularios y flujos críticos |
+| Accesibilidad | Lighthouse | 10 pantallas auditadas | Roles Tester, Emprendedor y Administrador. Pendientes axe-core, checklist manual y lector de pantalla |
 
 La automatización se seleccionó teniendo en cuenta la repetitividad, el resultado determinista y el costo de automatizar cada caso.
 

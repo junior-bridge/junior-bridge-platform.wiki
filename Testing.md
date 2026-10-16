@@ -127,33 +127,33 @@ La documentación específica se encuentra en:
 
 ## ♿ Accesibilidad
 
-Se realizaron auditorías Lighthouse sobre diez pantallas principales de JuniorBridge correspondientes a los roles Tester, Emprendedor y Administrador.
+Se evaluaron diez pantallas principales de JuniorBridge mediante Lighthouse, incluyendo vistas de administrador, emprendedor y tester.
 
-### Reportes Lighthouse
+Los resultados y evidencias se encuentran disponibles en la carpeta:
 
-| Rol | Pantalla | Evidencia |
-|---|---|---|
-| Tester | Reportes | [Ver reporte](https://drive.google.com/open?id=1maXzX1CWHLNe02Hbq0NaLtYvWEnwpxzJ&usp=drive_copy) |
-| Tester | Proyectos | [Ver reporte](https://drive.google.com/open?id=12hhfvvNvPcbke1gk6WcwJs5DPPGU__LA&usp=drive_copy) |
-| Tester | Dashboard | [Ver reporte](https://drive.google.com/open?id=1d3oI-92Exaa0yXjUqBFD6kqzz9EjQ8zy&usp=drive_copy) |
-| Tester | Nuevo reporte | [Ver reporte](https://drive.google.com/open?id=1-5K6ZP8f9-STvFTFlXEdk4yR5ti1h20Q&usp=drive_copy) |
-| Tester | Notificaciones | [Ver reporte](https://drive.google.com/open?id=1xSIzCUsm51stb83Z6MzkfnkdSAp2TSTR&usp=drive_copy) |
-| Emprendedor | Dashboard | [Ver reporte](https://drive.google.com/open?id=1ojEXUnGqiwGNc_kPFzZ4LpncMNc1aAwH&usp=drive_copy) |
-| Emprendedor | Nuevo proyecto | [Ver reporte](https://drive.google.com/open?id=1biyzuVxq4zVgA00U5fcXbKM6SwslaDZA&usp=drive_copy) |
-| Administrador | Dashboard | [Ver reporte](https://drive.google.com/open?id=1Y5LavS2yIQ9LDjmIX8ACoK9_7eCrsmJR&usp=drive_copy) |
-| Administrador | Proyectos | [Ver reporte](https://drive.google.com/open?id=1jnQOk_j6MXl0PNWk7KUBtKHJ93iaQcsQ&usp=drive_copy) |
-| Administrador | Estadísticas | [Ver reporte](https://drive.google.com/open?id=1SCjx6PB402Pg4MWSCaqfyRV7JEQ5oJTE&usp=drive_copy) |
+📁 [Reportes Lighthouse](https://drive.google.com/drive/folders/1GEmZAwwD7IoEZJmT6m2RUJf7sKZMVcmi?usp=sharing)
+
+### Resultados
+
+Las puntuaciones de accesibilidad obtenidas se encuentran entre 86 y 96 puntos.
+
+La evaluación permitió detectar los siguientes problemas:
+
+- [BUG-ACC-001 - Botones de notificaciones sin nombre accesible](ENLACE_ISSUE_1)
+- [BUG-ACC-002 - Textos con contraste insuficiente en el dashboard](ENLACE_ISSUE_2)
+- [BUG-ACC-003 - Jerarquía incorrecta de encabezados en Proyectos del Tester](ENLACE_ISSUE_3)
+
+Los defectos también fueron registrados en la Planilla de Test Cases mediante los casos:
+
+- `TC-ACC-01`: nombres accesibles de los botones.
+- `TC-ACC-02`: contraste entre texto y fondo.
+- `TC-ACC-03`: jerarquía de encabezados.
 
 ### Estado
 
-La auditoría con Lighthouse se encuentra documentada. Todavía se debe confirmar o incorporar:
+Los tres casos se encuentran en estado `FAIL` y las Issues permanecen abiertas hasta que se implementen las correcciones y se repitan las auditorías.
 
-- Resultados de axe-core.
-- Checklist manual.
-- Navegación mediante teclado.
-- Zoom y reflow.
-- Revisión con lector de pantalla.
-- Issues de accesibilidad encontrados o justificación si no se detectaron.
+Lighthouse realiza verificaciones automáticas y no cubre por sí solo todos los criterios de accesibilidad. 
 
 ---
 

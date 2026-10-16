@@ -41,7 +41,7 @@ La automatización de JuniorBridge sigue la pirámide de testing: una base ampli
 | Backend | Django TestCase, DRF APITestCase y coverage.py | 191 tests | Modelos, serializers, vistas, permisos y validaciones |
 | API | Postman y Newman | 30 requests / 105 assertions | Autenticación, proyectos y notificaciones |
 | UI/E2E | Playwright con Page Object Model | 17 tests | Formularios y flujos críticos con navegador |
-| Accesibilidad | axe-core, Lighthouse y revisión manual | Pendiente de completar | Pantallas principales y WCAG 2.2 AA |
+| Accesibilidad | Lighthouse | 10 pantallas auditadas | Reportes de los roles Tester, Emprendedor y Administrador. Pendientes axe-core, checklist manual y lector de pantalla. |
 
 La automatización se seleccionó teniendo en cuenta la repetitividad, el resultado determinista y el costo de automatizar cada caso.
 
@@ -125,76 +125,35 @@ La documentación específica se encuentra en:
 
 ---
 
-## 📊 Resultados de la última ejecución
-
-| Suite | Último resultado | Evidencia |
-|---|---|---|
-| Backend | ✅ 191/191 tests aprobados | PostgreSQL 17, MongoDB y Redis |
-| Cobertura backend | ✅ 80 % total | [Reporte de cobertura](https://drive.google.com/file/d/1TAb4uCi_MZ3OTWbj0hZrlVT9WEaHzE3I/view?usp=sharing) |
-| Newman | ✅ 30 requests y 105/105 assertions | [HTML](https://github.com/junior-bridge/junior-bridge-platform/blob/develop/reportes/newman.html) · [JUnit XML](https://github.com/junior-bridge/junior-bridge-platform/blob/develop/reportes/newman.xml) |
-| Playwright | ✅ 17/17 tests aprobados | [Informe E2E](https://github.com/junior-bridge/junior-bridge-platform/blob/develop/docs/informe-e2e-flujos-criticos.md) |
-| Accesibilidad | ⏳ Pendiente de completar | Se incorporará el informe de axe-core, Lighthouse y revisión manual |
-
-### Resultado del backend
-
-La suite completa fue ejecutada el 16/10/2026:
-
-```text
-191 tests ejecutados
-191 tests aprobados
-Cobertura total: 80 %
-```
-
-Se utilizó Docker con PostgreSQL 17, MongoDB y Redis. Los tests del backend respetan el patrón AAA mediante las secciones Arrange, Act y Assert.
-
-### Resultado de Postman/Newman
-
-La colección incluye pruebas positivas y negativas de:
-
-- Autenticación.
-- Proyectos.
-- Notificaciones.
-- Validaciones de payload.
-- Solicitudes sin autenticación.
-
-La última ejecución finalizó sin fallos ni errores.
-
-### Resultado de Playwright
-
-La suite integrada ejecutó 17 tests:
-
-- 6 escenarios E2E con backend y bases reales.
-- 11 tests existentes de formularios y navegación.
-- Cero fallos.
-- Cero tests omitidos.
-- Cero resultados intermitentes.
-
-Los flujos reales incluyen:
-
-- Creación y persistencia de reportes.
-- Exportación en CSV, XLSX y PDF.
-- Finalización de proyecto, calificación y actualización de reputación.
-
----
-
 ## ♿ Accesibilidad
 
-La evaluación de accesibilidad se realizará sobre las pantallas principales conforme a WCAG 2.2 nivel AA.
+Se realizaron auditorías Lighthouse sobre diez pantallas principales de JuniorBridge correspondientes a los roles Tester, Emprendedor y Administrador.
 
-Debe incluir:
+### Reportes Lighthouse
+
+| Rol | Pantalla | Evidencia |
+|---|---|---|
+| Tester | Reportes | [Ver reporte](https://drive.google.com/open?id=1maXzX1CWHLNe02Hbq0NaLtYvWEnwpxzJ&usp=drive_copy) |
+| Tester | Proyectos | [Ver reporte](https://drive.google.com/open?id=12hhfvvNvPcbke1gk6WcwJs5DPPGU__LA&usp=drive_copy) |
+| Tester | Dashboard | [Ver reporte](https://drive.google.com/open?id=1d3oI-92Exaa0yXjUqBFD6kqzz9EjQ8zy&usp=drive_copy) |
+| Tester | Nuevo reporte | [Ver reporte](https://drive.google.com/open?id=1-5K6ZP8f9-STvFTFlXEdk4yR5ti1h20Q&usp=drive_copy) |
+| Tester | Notificaciones | [Ver reporte](https://drive.google.com/open?id=1xSIzCUsm51stb83Z6MzkfnkdSAp2TSTR&usp=drive_copy) |
+| Emprendedor | Dashboard | [Ver reporte](https://drive.google.com/open?id=1ojEXUnGqiwGNc_kPFzZ4LpncMNc1aAwH&usp=drive_copy) |
+| Emprendedor | Nuevo proyecto | [Ver reporte](https://drive.google.com/open?id=1biyzuVxq4zVgA00U5fcXbKM6SwslaDZA&usp=drive_copy) |
+| Administrador | Dashboard | [Ver reporte](https://drive.google.com/open?id=1Y5LavS2yIQ9LDjmIX8ACoK9_7eCrsmJR&usp=drive_copy) |
+| Administrador | Proyectos | [Ver reporte](https://drive.google.com/open?id=1jnQOk_j6MXl0PNWk7KUBtKHJ93iaQcsQ&usp=drive_copy) |
+| Administrador | Estadísticas | [Ver reporte](https://drive.google.com/open?id=1SCjx6PB402Pg4MWSCaqfyRV7JEQ5oJTE&usp=drive_copy) |
+
+### Estado
+
+La auditoría con Lighthouse se encuentra documentada. Todavía se debe confirmar o incorporar:
 
 - Resultados de axe-core.
-- Reportes Lighthouse.
-- Checklist de navegación mediante teclado.
-- Revisión de formularios, etiquetas y mensajes.
-- Contraste.
-- Textos alternativos e iconos.
-- Estructura semántica.
+- Checklist manual.
+- Navegación mediante teclado.
 - Zoom y reflow.
-- Revisión de al menos un flujo con lector de pantalla.
-- Issues de accesibilidad encontrados o justificación documentada si no se detectaron.
-
-> Estado actual: pendiente de incorporar los resultados y enlaces definitivos.
+- Revisión con lector de pantalla.
+- Issues de accesibilidad encontrados o justificación si no se detectaron.
 
 ---
 

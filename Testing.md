@@ -106,7 +106,8 @@ Esta trazabilidad permite verificar la cobertura de los requerimientos
 funcionales del sistema y documentar los resultados obtenidos durante
 el proceso de pruebas.
 
-[Matriz de trazabilidad] (https://docs.google.com/spreadsheets/d/1bTXNXyt1a_trIY8IY9B0HVvVWFjKMrOV8CYUieIE4YA/edit?usp=sharing)
+🔗 [Matriz de trazabilidad](https://docs.google.com/spreadsheets/d/1bTXNXyt1a_trIY8IY9B0HVvVWFjKMrOV8CYUieIE4YA/edit?usp=sharing)
+
 ---
 
 ## 📖 Asignatura

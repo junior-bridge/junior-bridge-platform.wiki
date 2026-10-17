@@ -1,7 +1,6 @@
 # Sprint 3 — Funcionalidades avanzadas
 
 **Período:** 01/09/2026 al 05/10/2026  
-**Responsable PM:** [Completar con el nombre correspondiente]
 
 > El período incluye la instancia de mejora realizada durante los primeros días de octubre para completar los objetivos del Sprint 3.
 

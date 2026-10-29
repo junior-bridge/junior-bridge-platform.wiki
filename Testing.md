@@ -41,7 +41,7 @@ La automatización de JuniorBridge sigue la pirámide de testing: una base ampli
 | Backend | Django TestCase, DRF APITestCase y coverage.py | 191/191 tests aprobados | 80 % de cobertura sobre modelos, serializers, vistas, permisos y validaciones |
 | API | Postman y Newman | 30/30 requests y 105/105 assertions aprobadas | Autenticación, proyectos y notificaciones |
 | UI/E2E | Playwright con Page Object Model | 17/17 tests aprobados | Formularios y flujos críticos |
-| Accesibilidad | Lighthouse | 10 pantallas auditadas | Roles Tester, Emprendedor y Administrador. Pendientes axe-core, checklist manual y lector de pantalla |
+| Accesibilidad | Lighthouse | 10 pantallas auditadas | Roles Tester, Emprendedor y Administrador. Se implementó axe-core, después de correcciones pasaron 24 de 24 test. Pendientes checklist manual y lector de pantalla |
 
 La automatización se seleccionó teniendo en cuenta la repetitividad, el resultado determinista y el costo de automatizar cada caso.
 
@@ -152,6 +152,8 @@ Los defectos también fueron registrados en la Planilla de Test Cases mediante l
 ### Estado
 
 Los tres casos se encuentran en estado `FAIL` y las Issues permanecen abiertas hasta que se implementen las correcciones y se repitan las auditorías.
+
+Los tres casos ya fueron corregidos y sus respectivos test pasaron.
 
 Lighthouse realiza verificaciones automáticas y no cubre por sí solo todos los criterios de accesibilidad. 
 

@@ -168,7 +168,11 @@ Evidencias principales:
 - [Reporte de cobertura backend](https://drive.google.com/file/d/1TAb4uCi_MZ3OTWbj0hZrlVT9WEaHzE3I/view?usp=sharing)
 - [Reporte Newman HTML](https://github.com/junior-bridge/junior-bridge-platform/blob/develop/reportes/newman.html)
 - [Reporte Newman JUnit XML](https://github.com/junior-bridge/junior-bridge-platform/blob/develop/reportes/newman.xml)
+- [Reporte Playwright-Test-Report](https://drive.google.com/file/d/1dyOXmPlPdMmGnzcSEBw_IB5hbuBoZ7st/view?usp=drive_link)
+- [Reportes de Playwright con axe-core](https://drive.google.com/drive/folders/16VQOE2Qz3TLzuhqO2746W-Up6O5K3IFa?usp=drive_link)
 - [Informe de ejecución E2E](https://github.com/junior-bridge/junior-bridge-platform/blob/develop/docs/informe-e2e-flujos-criticos.md)
+
+
 
 ---
 

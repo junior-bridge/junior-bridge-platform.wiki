@@ -202,6 +202,10 @@ Historia de Usuario
 
 ---
 
+🔗 [Link al Poster](https://canva.link/mb1y1hpuaybegzj)
+🔗 [Link al ABP](https://docs.google.com/document/d/1NC-DLz63REaMz_xOEks1E5i5Mucv9DqpdktqniyxyFg/edit?usp=sharing)
+
+
 ## 📖 Asignatura
 
 **Verificación y Validación de Programas**  

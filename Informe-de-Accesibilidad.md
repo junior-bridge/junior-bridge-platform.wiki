@@ -29,7 +29,7 @@ La auditoría forma parte de las actividades de integración y calidad correspon
 | Herramienta | axe-core 4.14, mediante `@axe-core/playwright` |
 | Ejecución | Playwright, proyecto `chromium`, dentro de la suite E2E existente |
 | Entorno | Aplicación local: frontend en `http://127.0.0.1:3000` y backend en `http://localhost:8000` |
-| Fecha | Corrida inicial: [completar]. Corrida final: 27/10/2026 |
+| Fecha | Corrida inicial: [25/10/2026]. Corrida final: 27/10/2026 |
 | Sesión | Pantallas públicas y pantallas autenticadas del rol Emprendedor |
  
 

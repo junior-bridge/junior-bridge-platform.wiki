@@ -21,6 +21,18 @@ La auditoría forma parte de las actividades de integración y calidad correspon
 | Tipo de carga | Carga inicial de cada página |
 | Sesión | Usuarios autenticados según cada rol |
 
+
+### Herramienta complementaria
+ 
+| Elemento | Configuración |
+|---|---|
+| Herramienta | axe-core 4.14, mediante `@axe-core/playwright` |
+| Ejecución | Playwright, proyecto `chromium`, dentro de la suite E2E existente |
+| Entorno | Aplicación local: frontend en `http://127.0.0.1:3000` y backend en `http://localhost:8000` |
+| Fecha | Corrida inicial: [completar]. Corrida final: 27/10/2026 |
+| Sesión | Pantallas públicas y pantallas autenticadas del rol Emprendedor |
+ 
+
 Los reportes completos se encuentran disponibles en:
 
 📁 [Carpeta de reportes Lighthouse](https://drive.google.com/drive/folders/1GEmZAwwD7IoEZJmT6m2RUJf7sKZMVcmi?usp=sharing)
@@ -170,8 +182,114 @@ Los niveles de encabezado deben representar la organización del contenido y no 
 Una jerarquía correcta permite que los usuarios de lectores de pantalla comprendan la estructura y naveguen entre secciones.
 
 ---
+## 6. Verificación automatizada con axe-core
+ 
+### 6.1 Objetivo y relación con Lighthouse
+ 
+Lighthouse utiliza axe-core internamente, pero evalúa solo un subconjunto de sus reglas y devuelve un puntaje. Para ampliar la cobertura y dejar la verificación repetible, los casos TC-ACC se complementaron con axe-core integrado en las pruebas E2E de Playwright. Para cada violación, axe-core informa el elemento afectado, su HTML, los colores medidos y las reglas WCAG asociadas, y el resultado completo queda adjunto como evidencia.
+ 
+### 6.2 Configuración
+ 
+| Elemento | Configuración |
+|---|---|
+| Reglas evaluadas | Etiquetas `wcag2a`, `wcag2aa`, `wcag21a` y `wcag21aa` |
+| Criterio de aprobación | Cero violaciones por pantalla o estado |
+| Evidencia | JSON completo de axe-core adjunto a cada test en el reporte HTML de Playwright |
+| Código | `frontend/e2e/utils/a11y.ts` |
+ 
+La función `checkA11y` se invoca desde cada test, una vez que la pantalla terminó de cargar. Usa `expect.soft`, de modo que el test falla si hay violaciones pero continúa y las informa todas:
+ 
+```ts
+export async function checkA11y(page: Page, testInfo: TestInfo, label: string) {
+    const results = await new AxeBuilder({ page })
+        .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+        .analyze();
+ 
+    await testInfo.attach(`axe-${label}`, {
+        body: JSON.stringify(results, null, 2),
+        contentType: "application/json",
+    });
+ 
+    const resumen = results.violations.flatMap((violation) =>
+        violation.nodes.map((node, index) =>
+            [
+                `[${violation.impact}] ${violation.id}: ${violation.help}`,
+                `  Elemento ${index + 1}: ${node.target.join(", ")}`,
+                `  HTML: ${node.html}`,
+                `  Detalle: ${node.failureSummary ?? "Axe no proporcionó detalles adicionales."}`,
+            ].join("\n"),
+        ),
+    );
+ 
+    expect
+        .soft(results.violations.length, `Violaciones en "${label}":\n${resumen.join("\n")}`)
+        .toBe(0);
+}
+```
+ 
+### 6.3 Pantallas y estados evaluados
+ 
+| Pantalla | Estados evaluados (etiqueta en el reporte) |
+|---|---|
+| Registro | `registro-emprendedor`, `registro-tester-junior` |
+| Login | `login-formulario`, `login-credenciales-invalidas` |
+| Dashboard del Emprendedor | `dashboard-cliente` |
+| Recuperar contraseña | `recuperacion-formulario`, `recuperacion-correo-vacio` |
+| Nuevo proyecto | `nuevo-proyecto-formulario`, `nuevo-proyecto-campos-vacios`, `nuevo-proyecto-url-invalida`, `nuevo-proyecto-error`, `nuevo-proyecto-confirmacion` |
+| Proyectos del Emprendedor | `proyectos-listado-cliente` |
+| Postulaciones | `postulacion-pendiente` y su confirmación posterior |
+ 
+Se evaluaron los estados de error y confirmación, y no solo la carga inicial, porque suelen incorporar elementos con problemas propios (mensajes de validación, ventanas modales).
+ 
+### 6.4 Hallazgos iniciales
+ 
+| Hallazgo | Regla axe | Criterio WCAG | Nivel | Valor medido | Pantallas |
+|---|---|---|---|---|---|
+| Texto gris claro (`text-gray-400`, `#99a1af`) | `color-contrast` | 1.4.3 Contraste mínimo | AA | 2,6:1 (2,29:1 sobre fondo beige) | Registro, Login, Dashboard, Nuevo proyecto, Postulaciones |
+| Naranja de marca (`#e07b39`) con texto blanco, o como color de enlace sobre blanco | `color-contrast` | 1.4.3 Contraste mínimo | AA | 2,97:1 (3,98:1 en hover, `#c9622a`) | Registro, Login, Recuperar contraseña, Dashboard, Nuevo proyecto |
+| Rojo de mensajes de error (`text-red-500`, `#fb2c36`) | `color-contrast` | 1.4.3 Contraste mínimo | AA | 3,8:1 | Login, Nuevo proyecto |
+| Botón "Aceptar" de la ventana modal | `color-contrast` | 1.4.3 Contraste mínimo | AA | 4,04:1 | Nuevo proyecto |
+| Texto gris (`text-gray-500`, `#6a7282`) sobre fondo beige (`#f5f0eb`) | `color-contrast` | 1.4.3 Contraste mínimo | AA | 4,27:1 | Dashboard, Proyectos del Emprendedor |
+| Botón de notificaciones sin nombre accesible | `button-name` | 4.1.2 Nombre, función y valor | A | Impacto crítico | Dashboard, Nuevo proyecto, Proyectos (encabezado compartido) |
+ 
+Estos hallazgos confirman con detalle por elemento los casos **BUG-ACC-001** (botones sin nombre accesible) y **BUG-ACC-002** (contraste insuficiente). Cinco de los seis hallazgos provienen del mismo criterio, 1.4.3, y se concentran en pocos estilos globales (el gris, el naranja de marca y el rojo de error), por lo que la corrección se resolvió en esos estilos compartidos.
+ 
+**Mediciones descartadas.** En algunas corridas, axe-core midió colores intermedios de elementos que estaban en plena transición CSS: los botones de selección de rol del registro y la ventana modal de confirmación (con contrastes de 1,1 a 1,14, correspondientes a grises en animación). Se esperó a que terminara la transición antes de analizar y esas mediciones no se consideraron hallazgos, porque no se repetían en corridas estables.
+ 
+### 6.5 Correcciones aplicadas
+ 
+| Hallazgo | Corrección |
+|---|---|
+| Gris claro y gris sobre beige | `text-gray-400` y `text-gray-500` reemplazados por `text-gray-600` |
+| Naranja de marca | `#e07b39` reemplazado por `#98410f` (≈ 6,8:1 sobre blanco). El color de hover también se oscureció |
+| Rojo de errores | `text-red-500` reemplazado por `text-red-700` |
+| Botón "Aceptar" de la ventana modal | [describir la corrección aplicada] |
+| Botón de notificaciones | Se agregó `aria-label="Notificaciones"`, con el ícono marcado como decorativo (`aria-hidden="true"`) |
+ 
+### 6.6 Resultados después de las correcciones
+ 
+| Etapa | Qué se ejecutó | Resultado |
+|---|---|---|
+| Antes de corregir | Suite de 24 tests | Fallaron 22, pasaron 2 |
+| Después de los cambios de color | Suite de 24 tests | Pasaron 17 y fallaron 7 |
+| Ejecución enfocada de reportes y calificación | 3 especificaciones (6 tests) | Pasaron los 6 |
+| Ejecución completa final (27/10/2026) | 24 tests, en 8 archivos | Pasaron los 24 |
+ 
+De los 22 tests que fallaban al inicio, 16 correspondían a violaciones de accesibilidad. Los otros 6 (calificación, reportes y exportación) no se podían ejecutar porque requieren un entorno E2E preparado externamente (`E2E_RUNTIME_FILE`), por lo que su falla no estaba relacionada con la accesibilidad. De los 7 que fallaban después de los cambios de color, 6 eran esos mismos tests y 1 era el botón de notificaciones sin nombre accesible, que se resolvió después.
+ 
+El helper y las reglas evaluadas no se modificaron entre la corrida inicial y la final, por lo que el resultado de 24 sobre 24 indica que axe-core ya no detecta violaciones en los estados evaluados y no que se hayan relajado las condiciones de la prueba.
+ 
+### 6.7 Limitaciones
+ 
+- **Cobertura de roles.** axe-core se ejecutó sobre pantallas públicas y del rol Emprendedor. No cubre las pantallas de Administrador ni de Tester (salvo el registro de Tester Junior), que sí fueron evaluadas con Lighthouse.
+- **Reglas de buenas prácticas.** La configuración evalúa solo reglas con etiquetas WCAG. La jerarquía de encabezados (`heading-order`, BUG-ACC-003) y la región principal (`landmark-one-main`) son reglas de buenas prácticas y no están incluidas, por lo que esos hallazgos siguen cubiertos únicamente por Lighthouse.
+- **Versión de WCAG.** Las etiquetas utilizadas llegan hasta WCAG 2.1. No se evaluaron los criterios incorporados en WCAG 2.2.
+- **Estados no evaluados.** No se evaluó el panel de notificaciones desplegado, por lo que los botones internos (marcar como leída y eliminar) no fueron medidos por axe-core.
+- **Entorno.** Las pruebas se ejecutaron sobre la aplicación local, mientras que Lighthouse se ejecutó sobre la aplicación desplegada en Vercel. Los resultados pueden diferir entre ambos entornos.
+- **Alcance de la automatización.** Como indica Lighthouse, las herramientas automáticas detectan solo una parte de los problemas posibles. No reemplazan la revisión manual con teclado y lector de pantalla.
+---
 
-## 6. Observaciones adicionales
+## 7. Observaciones adicionales
 
 Además de los tres problemas registrados como Issues, Lighthouse informó las siguientes oportunidades de mejora:
 
@@ -206,7 +324,7 @@ También se consideraron los resultados automáticos relacionados con nombres ac
 
 ---
 
-## 7. Cumplimiento WCAG y plan de mejora
+## 8. Cumplimiento WCAG y plan de mejora
 
 La auditoría automática obtuvo un promedio de **92 puntos sobre 100**, con resultados comprendidos entre 86 y 96 puntos.
 
@@ -233,10 +351,12 @@ Después de implementar las mejoras se deberá:
 
 ---
 
-## 8. Conclusión
+## 9. Conclusión
 
 JuniorBridge obtuvo resultados automáticos de accesibilidad comprendidos entre 86 y 96 puntos, con un promedio general de 92.
 
 La auditoría permitió identificar problemas concretos relacionados con nombres accesibles, contraste, jerarquía de encabezados y estructura semántica.
 
 Los hallazgos fueron documentados mediante Issues y se definieron correcciones justificadas para cada uno. Una vez aplicadas, será necesario repetir la auditoría y completar las comprobaciones manuales para confirmar el cumplimiento de WCAG 2.2 nivel A.
+
+Como complemento a la auditoría con Lighthouse, los casos de contraste y nombre accesible se automatizaron con axe-core dentro de las pruebas E2E de Playwright. Tras aplicar las correcciones, la suite completa (24 tests) pasó sin violaciones en las pantallas públicas y del rol Emprendedor. Esta verificación deja una regresión automática ejecutable en cada cambio. Siguen pendientes la corrección y verificación de la jerarquía de encabezados y de la región principal, la repetición de Lighthouse sobre todas las pantallas y la revisión manual con teclado y lector de pantalla.

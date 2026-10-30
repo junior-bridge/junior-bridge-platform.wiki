@@ -208,6 +208,9 @@ Historia de Usuario
 
 🔗 [Link al ABP](https://docs.google.com/document/d/1NC-DLz63REaMz_xOEks1E5i5Mucv9DqpdktqniyxyFg/edit?usp=sharing)
 
+🔗 [Link a Diapositivas](https://gamma.app/docs/Pruebas-de-Junior-Bridge-Platform-0hkkmgpajq3jamt)
+
+🔗 [Link a Demo](https://drive.google.com/drive/folders/1L08sd7xO0lIiE474b9_EKrWOsDCDtld3?usp=drive_link)
 
 ## 📖 Asignatura
 
